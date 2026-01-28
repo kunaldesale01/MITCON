@@ -501,6 +501,12 @@ const styles = {
     fontFamily: '"Montserrat", sans-serif',
   },
   header: {
+    position: "fixed",   // ✅ ADD (new)
+    top: 0,              // ✅ ADD
+    left: 0,             // ✅ ADD
+    width: "100%",       // ✅ ADD
+    zIndex: 1000,        // ✅ ADD (higher than body)
+  
     backgroundColor: "#fff",
     padding: "20px 40px",
     display: "flex",
@@ -509,6 +515,7 @@ const styles = {
     boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
     fontFamily: '"Montserrat", sans-serif',
   },
+  
   headerLeft: {
     fontSize: "18px",
     fontWeight: "bold",
@@ -550,15 +557,14 @@ const styles = {
     cursor: "pointer",
     fontSize: "14px",
   },
-  userProfile: {
-    fontSize: "24px",
-    cursor: "pointer",
-  },
+ 
   main: {
     padding: "40px",
     maxWidth: "1400px",
     margin: "0 auto",
+    marginTop:"4%",
   },
+  
   statsGrid: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
