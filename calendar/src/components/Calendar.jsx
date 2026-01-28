@@ -99,12 +99,13 @@ export default function Calendar() {
 
             return (
               <div
-                key={date}
-                className={`cell 
-                  ${date === today ? "today" : ""} 
-                  ${isWeekend ? "weekend" : ""} 
-                  ${publicHolidays[date] ? "gov-holiday" : ""}`}
-              >
+  key={date}
+  onClick={() => setSelectedDate(date)}
+  className={`cell 
+    ${date === today ? "today" : ""} 
+    ${isWeekend ? "weekend" : ""} 
+    ${publicHolidays[date] ? "gov-holiday" : ""}`}
+>
                 <strong>{d + 1}</strong>
 
                 {publicHolidays[date] && (
@@ -150,6 +151,15 @@ export default function Calendar() {
           font-family: system-ui, sans-serif;
           background: #f3f4f6;
         }
+         .cell {
+  border: 2px solid transparent;
+}
+
+.cell:hover {
+  border-color: #9c3ed7; /* blue border */
+}
+
+
 
         .app {
           width: 100vw;
@@ -278,11 +288,20 @@ export default function Calendar() {
           background: linear-gradient(135deg,#cfe8ff,#d9d4ff,#f2d9ff);
           cursor: pointer;
         }
+          .gradient-text {
+  background: linear-gradient(135deg, #007aed, #786dc9, #a600ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size:20px;
+}
+
       `}</style>
 
       <div className="app">
         <div className="top">
-          <strong>HR Calendar</strong>
+<strong className="gradient-text">Calendar</strong>
 
           <select value={role} onChange={e => setRole(e.target.value)}>
             <option value="EMPLOYEE">Employee</option>
@@ -295,15 +314,42 @@ export default function Calendar() {
               <option key={y} value={y}>{y}</option>
             ))}
           </select>
+             <button onClick={() => {
+  if (month === "0") {
+    setMonth("11");
+    setYear(y => String(Number(y) - 1));
+  } else {
+    setMonth(m => String(Number(m) - 1));
+  }
+}}>◀</button>
 
           <select value={month} onChange={e => setMonth(e.target.value)}>
             {months.map((m,i) => (
               <option key={m} value={i}>{m}</option>
             ))}
+            
           </select>
+       
+
+<button onClick={() => {
+  if (month === "11") {
+    setMonth("0");
+    setYear(y => String(Number(y) + 1));
+  } else {
+    setMonth(m => String(Number(m) + 1));
+  }
+}}>▶</button>
+<button onClick={() => {
+  setYear(todayObj.getFullYear().toString());
+  setMonth(todayObj.getMonth().toString());
+  setSelectedDate(today);
+}}>
+  Today
+</button>
         </div>
 
         <div className="middle">
+          
           {renderCalendar()}
         </div>
 
